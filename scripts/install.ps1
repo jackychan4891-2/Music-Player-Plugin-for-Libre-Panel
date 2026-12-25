@@ -18,7 +18,10 @@ param(
 $ErrorActionPreference = 'Stop'
 
 function Resolve-SettingsDir {
-    if ($Settings) { return (Resolve-Path $Settings).Path }
+    # The folder may not exist yet: a first run before Libre Panel has written anything.
+    if ($Settings) {
+        return [System.IO.Path]::GetFullPath($Settings.TrimEnd('\', '/'))
+    }
 
     $where = @(
         (Join-Path $env:LOCALAPPDATA 'Programs\Libre Panel\libre-panel.exe'),
