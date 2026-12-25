@@ -1,0 +1,12 @@
+Put Spotify's own face here if you have a licence for it:
+
+    CircularSpotifyText-Book.otf
+    CircularSpotifyText-Medium.otf
+    CircularSpotifyText-Bold.otf
+
+theme.json and screen.py name these three files. They are not in this repository:
+Circular belongs to Spotify and cannot be redistributed with a plugin.
+
+Nothing else to do. Without them the theme falls back to the font Libre Panel draws
+with by default, and the panel simply looks a little plainer. Any other OpenType file
+works too, under these names, or change the "font" entries in theme.json.

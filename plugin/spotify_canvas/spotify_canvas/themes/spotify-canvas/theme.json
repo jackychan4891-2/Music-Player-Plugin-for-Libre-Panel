@@ -1,0 +1,151 @@
+{
+  "format": "libre-panel-theme/1",
+  "name": "Music Player",
+  "author": "jackychan4891-2",
+  "license": "GPL-3.0-or-later",
+  "description": "The song on the 8.8\" bar: its Canvas video looping in the square on the left (the cover resting there when a song has none), the synced words in their card on the right, and under it the record, the progress and the time left.",
+  "display": {
+    "model": "lianli-universal-8.8",
+    "orientation": "landscape"
+  },
+  "palette": {
+    "bg": "#000000",
+    "bg2": "#000000",
+    "surface": "#0B0B0B",
+    "line": "#2A2A2A",
+    "track": "#5A5A5A",
+    "text": "#FFFFFF",
+    "text2": "#C2C2C2",
+    "text3": "#7D7D7D",
+    "dim": "#BDBDBD",
+    "accent": "#FFFFFF"
+  },
+  "font": "fonts/CircularSpotifyText-Book.otf",
+  "background": {
+    "color": "@bg"
+  },
+  "refresh_ms": 1000,
+  "animation": {
+    "smoothing_ms": 400,
+    "shine": false
+  },
+  "screen": {
+    "name": "spotify_canvas_now",
+    "options": {
+      "canvas": 432,
+      "x": 24,
+      "y": 24,
+      "radius": 18,
+      "lines": 4,
+      "lyric_size": 42,
+      "card": true,
+      "backdrop": true
+    }
+  },
+  "widgets": [
+    {
+      "type": "metric",
+      "id": "title",
+      "x": 500,
+      "y": 328,
+      "needs": "media.title",
+      "hide_if_missing": true,
+      "sensor": "media.title",
+      "format": "{value}",
+      "font": "fonts/CircularSpotifyText-Bold.otf",
+      "font_size": 36,
+      "color": "@text",
+      "align": "left",
+      "max_width": 1000,
+      "fit": "ellipsis"
+    },
+    {
+      "type": "metric",
+      "id": "artist",
+      "x": 500,
+      "y": 366,
+      "needs": "media.artist",
+      "hide_if_missing": true,
+      "sensor": "media.artist",
+      "format": "{value}",
+      "font": "fonts/CircularSpotifyText-Book.otf",
+      "font_size": 24,
+      "color": "@text2",
+      "align": "left",
+      "max_width": 1000,
+      "fit": "ellipsis"
+    },
+    {
+      "type": "bar",
+      "id": "progress",
+      "x": 500,
+      "y": 400,
+      "needs": "media.title",
+      "hide_if_missing": true,
+      "sensor": "media.progress",
+      "w": 1396,
+      "h": 5,
+      "min": 0,
+      "max": 1,
+      "color": "@text",
+      "background": "@track",
+      "radius": 3,
+      "direction": "right",
+      "smooth": true,
+      "finish": "flat"
+    },
+    {
+      "type": "metric",
+      "id": "position",
+      "x": 500,
+      "y": 414,
+      "needs": "media.title",
+      "hide_if_missing": true,
+      "sensor": "media.position",
+      "format": "{value:clock}",
+      "fallback": "--",
+      "font": "fonts/CircularSpotifyText-Book.otf",
+      "font_size": 18,
+      "color": "@text2",
+      "align": "left",
+      "tabular": true,
+      "max_width": 200,
+      "fit": "shrink"
+    },
+    {
+      "type": "metric",
+      "id": "remaining",
+      "x": 1896,
+      "y": 414,
+      "needs": "media.title",
+      "hide_if_missing": true,
+      "sensor": "media.remaining",
+      "format": "-{value:clock}",
+      "fallback": "--",
+      "font": "fonts/CircularSpotifyText-Book.otf",
+      "font_size": 18,
+      "color": "@text2",
+      "align": "right",
+      "tabular": true,
+      "max_width": 200,
+      "fit": "shrink"
+    },
+    {
+      "type": "text",
+      "id": "idle",
+      "x": 500,
+      "y": 200,
+      "needs": "!media.title",
+      "text": "Nothing playing",
+      "translate": true,
+      "font": "fonts/CircularSpotifyText-Medium.otf",
+      "font_size": 44,
+      "color": "@text2",
+      "align": "left",
+      "max_width": 1300,
+      "fit": "shrink"
+    }
+  ],
+  "switches": {},
+  "toast": {}
+}
