@@ -5,7 +5,8 @@
 # *KEY FEATURES*
 - Syncs light colour with album colour (tested only on Lian-Li 8.8" Universal Screen, may not work on others).
 - Clean, minimal, spotify inspired layout.
-- Line-synced lyrics, sourced from multiple providers.
+- Line-synced lyrics, sourced from multiple providers.\
+- Lightweight, 100MB RAM. 
 
 # *EXAMPLE IMAGES*
 
