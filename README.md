@@ -37,8 +37,9 @@ It downloads the archive of the version named inside the script, copies the plug
 Libre Panel's settings folder, and writes an empty secrets file if you have none. Read the
 script before piping it: [scripts/install-online.ps1](scripts/install-online.ps1).
 
-**Or by hand**, from a download of this repository
-([zip of v1.0.0](https://github.com/jackychan4891-2/Music-Player-Plugin-for-Libre-Panel/archive/refs/tags/v1.0.0.zip)):
+**Or by hand**, from the release download
+([Music-Player-v1.0.0.zip](https://github.com/jackychan4891-2/Music-Player-Plugin-for-Libre-Panel/releases/download/v1.0.0/Music-Player-v1.0.0.zip),
+which unpacks to one folder):
 
 1. Unzip it, and quit Libre Panel (tray icon -> Quit). The plugin host caches Python, so a
    running app keeps old code.
