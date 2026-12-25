@@ -3,10 +3,10 @@
 > You can install it here: https://github.com/syntensa/libre-panel
 
 # *KEY FEATURES*
-- Line-synced lyrics from multiple providers.
-- Spotify Canvas video when you give it your `sp_dc` cookie; the album cover rests there when a song has no Canvas.
-- Light colour follows the artwork (tested on the Lian Li Universal Screen 8.8" only).
-- Lightweight: about 100 MB of RAM for the whole plugin host.
+- Syncs light colour with album colour (tested only on Lian-Li 8.8" Universal Screen, may not work on others).
+- Clean, minimal, spotify inspired layout.
+- Line-synced lyrics, sourced from multiple providers.
+- Lightweight, 100MB RAM. 
 
 # *EXAMPLE IMAGES*
 
