@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > This is a plugin for Libre Panel, all credits for the app belong to them.
-> Install it here; https://github.com/syntensa/libre-panel
+> You can install it here; https://github.com/syntensa/libre-panel
 
 # *KEY FEATURES*
 - Syncs light colour with album colour (tested only on Lian-Li 8.8" Universal Screen, may not work on others).
