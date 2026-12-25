@@ -37,7 +37,7 @@ def _dark(color: tuple[int, int, int, int], part: float = 0.72) -> tuple[int, in
 
 
 class NowPlayingScreen(Screen):
-    name = "spotify_canvas_now"
+    name = "music_player_now"
     api = 1
     label = {"en": "Music Player now playing"}
     options = {

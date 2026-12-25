@@ -30,7 +30,7 @@
     "shine": false
   },
   "screen": {
-    "name": "spotify_canvas_now",
+    "name": "music_player_now",
     "options": {
       "canvas": 432,
       "x": 24,

@@ -1,13 +1,14 @@
 # The Spotify font is licensed to Spotify: yours stays out of the repository.
-plugin/spotify_canvas/spotify_canvas/themes/spotify-canvas/fonts/*.otf
-plugin/spotify_canvas/spotify_canvas/themes/spotify-canvas/fonts/*.ttf
-plugin/spotify_canvas/spotify_canvas/themes/spotify-canvas/fonts/*.woff2
-!plugin/spotify_canvas/spotify_canvas/themes/spotify-canvas/fonts/PUT-FONTS-HERE.txt
+plugin/music_player/music_player/themes/music-player/fonts/*.otf
+plugin/music_player/music_player/themes/music-player/fonts/*.ttf
+plugin/music_player/music_player/themes/music-player/fonts/*.woff2
+!plugin/music_player/music_player/themes/music-player/fonts/PUT-FONTS-HERE.txt
 
 # Never commit what the plugin keeps on disk while it runs.
 __pycache__/
 *.pyc
 private/
+music_player.toml
 spotify.toml
 token.json
 web_token.json

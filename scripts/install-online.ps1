@@ -14,7 +14,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$Tag = 'v1.0.0',                       # what to install; -Branch overrides it
+    [string]$Tag = 'v1.1.0',                       # what to install; -Branch overrides it
     [string]$Branch = '',
     [string]$Repo = 'jackychan4891-2/Music-Player-Plugin-for-Libre-Panel',
     [string]$Settings,
@@ -43,7 +43,7 @@ function Get-SettingsDir {
 }
 
 $settings = Get-SettingsDir
-$target = Join-Path $settings 'plugins\spotify_canvas'
+$target = Join-Path $settings 'plugins\music_player'
 $what = if ($Branch) { "heads/$Branch" } else { "tags/$Tag" }
 $url = "https://codeload.github.com/$Repo/zip/refs/$what"
 if ($url -notmatch '^https://codeload\.github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/zip/refs/(tags|heads)/[A-Za-z0-9._-]+$') {
@@ -64,9 +64,9 @@ try {
 
     Expand-Archive -Path $archive -DestinationPath $work -Force
     # one folder deep, whatever the ref is called
-    $root = Get-ChildItem $work -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'plugin\spotify_canvas\plugin.toml') } | Select-Object -First 1
-    if (-not $root) { throw 'the archive did not contain plugin\spotify_canvas\plugin.toml' }
-    $source = Join-Path $root.FullName 'plugin\spotify_canvas'
+    $root = Get-ChildItem $work -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'plugin\music_player\plugin.toml') } | Select-Object -First 1
+    if (-not $root) { throw 'the archive did not contain plugin\music_player\plugin.toml' }
+    $source = Join-Path $root.FullName 'plugin\music_player'
 
     if ((Test-Path $target) -and -not $Force) {
         $answer = Read-Host "Music Player is already installed at $target. Replace it? [y/N]"
@@ -77,7 +77,13 @@ try {
 
     $private = Join-Path $settings 'private'
     New-Item -ItemType Directory -Path $private -Force | Out-Null
-    $secrets = Join-Path $private 'spotify.toml'
+    $secrets = Join-Path $private 'music_player.toml'
+    $oldSecrets = Join-Path $private 'spotify.toml'
+    if ((Test-Path $oldSecrets) -and -not (Test-Path $secrets)) {
+        # version 1.0.0 kept the same values under the older name: move them, write no template
+        Move-Item $oldSecrets $secrets
+        Write-Host "moved the older secrets file to $secrets"
+    }
     if (-not (Test-Path $secrets)) {
         @(
             '# Music Player: what the plugin reads, and only this file.',
@@ -93,8 +99,14 @@ try {
     Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 }
 
+# The first release was called spotify_canvas: warn about the duplicate.
+$old = Join-Path $settings 'plugins\spotify_canvas'
+if (Test-Path $old) {
+    Write-Warning 'The older spotify_canvas plugin is still installed: delete <settings>\plugins\spotify_canvas, and rename spotify-canvas / spotify_canvas in config.toml to music-player / music_player.'
+}
+
 Write-Host ''
 Write-Host 'Then:'
-Write-Host '  1. Settings -> Services -> spotify_canvas on (or add it to [services] enabled in config.toml)'
+Write-Host '  1. Settings -> Services -> music_player on (or add it to [services] enabled in config.toml)'
 Write-Host '  2. restart Libre Panel'
 Write-Host '  3. play something in the Spotify desktop app'

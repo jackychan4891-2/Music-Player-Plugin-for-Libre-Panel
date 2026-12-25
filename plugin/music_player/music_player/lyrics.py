@@ -18,7 +18,7 @@ from pathlib import Path
 
 LRCLIB = "https://lrclib.net/api/"
 NETEASE = "https://music.163.com/api/"
-AGENT = "LibrePanel-spotify-canvas-plugin/1.0 (personal desktop use)"
+AGENT = "LibrePanel-music-player-plugin/1.0 (personal desktop use)"
 # NetEase answers a browser, and nothing else
 BROWSER = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

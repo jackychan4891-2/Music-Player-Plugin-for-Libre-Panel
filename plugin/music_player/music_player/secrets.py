@@ -1,7 +1,7 @@
 """The plugin's own settings, kept in Libre Panel's private folder (never in config.toml,
 which backups copy around).
 
-  <settings>/private/spotify.toml
+  <settings>/private/music_player.toml
       sp_dc         = "..."   # Spotify's desktop cookie: Canvas + the account token
       client_id     = "..."   # a Personal-tier app's keys: track lookup on the Web API
       client_secret = "..."
@@ -26,7 +26,7 @@ def settings_dir() -> Path:
 
 
 def secrets_file() -> Path:
-    return settings_dir() / "private" / "spotify.toml"
+    return settings_dir() / "private" / "music_player.toml"
 
 
 def read_secrets() -> dict[str, str]:

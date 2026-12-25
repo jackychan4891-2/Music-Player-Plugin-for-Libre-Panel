@@ -1,0 +1,11 @@
+name = "music_player"
+api = 1
+
+[entry-points."libre_panel.services"]
+music_player = "music_player.service:MusicPlayerService"
+
+[entry-points."libre_panel.screens"]
+music_player_now = "music_player.screen:NowPlayingScreen"
+
+[entry-points."libre_panel.themes"]
+music_player_themes = "music_player.themes"

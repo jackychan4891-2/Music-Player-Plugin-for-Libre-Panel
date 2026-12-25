@@ -1,7 +1,7 @@
 <#
     Music Player for Libre Panel: puts the plugin folder where the app looks for it.
 
-    It copies <this repo>/plugin/spotify_canvas into <settings>/plugins/spotify_canvas
+    It copies <this repo>/plugin/music_player into <settings>/plugins/music_player
     and, when there is no secrets file yet, writes an empty one for you to fill in.
     Nothing is downloaded, nothing else is touched, and no secret is printed.
 
@@ -43,13 +43,13 @@ function Resolve-SettingsDir {
 }
 
 $root = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $root 'plugin\spotify_canvas'
+$source = Join-Path $root 'plugin\music_player'
 if (-not (Test-Path (Join-Path $source 'plugin.toml'))) {
     throw "plugin.toml not found under $source"
 }
 
 $settings = Resolve-SettingsDir
-$target = Join-Path $settings 'plugins\spotify_canvas'
+$target = Join-Path $settings 'plugins\music_player'
 Write-Host "settings folder: $settings"
 
 if ((Get-Process -Name 'LibrePanel' -ErrorAction SilentlyContinue) -or
@@ -73,7 +73,16 @@ if (Test-Path $target) {
 # The private folder is never copied with the plugin: it holds the account's secrets.
 $private = Join-Path $settings 'private'
 New-Item -ItemType Directory -Path $private -Force | Out-Null
-$secrets = Join-Path $private 'spotify.toml'
+$secrets = Join-Path $private 'music_player.toml'
+
+# Version 1.0.0 kept the same values under the older name: move them across before writing a
+# template, so an existing cookie is never replaced by an empty file.
+$oldSecrets = Join-Path $private 'spotify.toml'
+if ((Test-Path $oldSecrets) -and -not (Test-Path $secrets)) {
+    Move-Item $oldSecrets $secrets
+    Write-Host "moved the older secrets file to $secrets"
+}
+
 if (-not (Test-Path $secrets)) {
     $template = @(
         '# Music Player: what the plugin reads, and only this file.',
@@ -94,19 +103,24 @@ if (-not (Test-Path $secrets)) {
     Write-Host "secrets file already there: $secrets"
 }
 
+$old = Join-Path $settings 'plugins\spotify_canvas'
+if (Test-Path $old) {
+    Write-Warning 'This plugin was called spotify_canvas up to v1.0.0. Remove the old folder so two copies do not run: delete <settings>\plugins\spotify_canvas, and change theme = "spotify-canvas" and the spotify_canvas entry in config.toml to music-player / music_player.'
+}
+
 $config = Join-Path $settings 'config.toml'
 $enabled = $false
 if (Test-Path $config) {
-    $enabled = (Get-Content $config -Raw) -match 'enabled\s*=\s*\[[^\]]*spotify_canvas'
+    $enabled = (Get-Content $config -Raw) -match 'enabled\s*=\s*\[[^\]]*music_player'
 }
 Write-Host ''
 if ($enabled) {
     Write-Host 'The service is listed in config.toml already.'
 } else {
-    Write-Host 'Last step: turn the service on in Libre Panel (Settings -> Services -> spotify_canvas),'
+    Write-Host 'Last step: turn the service on in Libre Panel (Settings -> Services -> music_player),'
     Write-Host 'or add it to the enabled list in config.toml:'
     Write-Host '    [services]'
-    Write-Host '    enabled = ["spotify_canvas"]'
+    Write-Host '    enabled = ["music_player"]'
 }
 Write-Host 'Then restart Libre Panel and play something in the Spotify desktop app.'
 Write-Host 'The theme is called "Music Player"; picking it, or another theme, in the app controls the takeover.'

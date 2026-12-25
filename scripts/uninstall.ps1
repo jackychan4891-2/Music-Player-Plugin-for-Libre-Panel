@@ -1,11 +1,11 @@
 <#
     Takes the Music Player plugin out again.
 
-    Removes <settings>/plugins/spotify_canvas. Your secrets file and your config.toml are
+    Removes <settings>/plugins/music_player. Your secrets file and your config.toml are
     left alone: the plugin restores the light ring's own settings when it stops.
 
     Run:  powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1
-    Then restart Libre Panel, and take "spotify_canvas" out of [services] enabled if you
+    Then restart Libre Panel, and take "music_player" out of [services] enabled if you
     added it by hand.
 #>
 
@@ -32,7 +32,7 @@ if (-not $Settings) {
     if (-not $Settings -and $env:APPDATA) { $Settings = Join-Path $env:APPDATA 'LibrePanel' }
 }
 
-$target = Join-Path $Settings 'plugins\spotify_canvas'
+$target = Join-Path $Settings 'plugins\music_player'
 if (-not (Test-Path $target)) {
     Write-Host "nothing installed at $target"
     return
@@ -45,5 +45,5 @@ if ((Get-Process -Name 'LibrePanel' -ErrorAction SilentlyContinue) -or
 
 Remove-Item $target -Recurse -Force
 Write-Host "removed $target"
-Write-Host "kept your secrets file: $(Join-Path $Settings 'private\spotify.toml')"
+Write-Host "kept your secrets file: $(Join-Path $Settings 'privatemusic_player.toml')"
 Write-Host 'Restart Libre Panel to finish.'

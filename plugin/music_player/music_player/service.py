@@ -19,12 +19,12 @@ from . import lyrics as lyrics_api
 from . import store
 from .secrets import read_secrets
 
-THEME = "spotify-canvas"
+THEME = "music-player"
 IDLE_SECONDS = 30.0  # (a paused Spotify is still a song people want to see, for a while)
 
 
-class SpotifyCanvasService(Service):
-    name = "spotify_canvas"
+class MusicPlayerService(Service):
+    name = "music_player"
     api = 1
     options = {
         "fps": ("int", 12),
@@ -57,7 +57,7 @@ class SpotifyCanvasService(Service):
     def start(self) -> None:
         self.host.want("media.*")
         self._stop.clear()
-        threading.Thread(target=self._loop, name="spotify-canvas", daemon=True).start()
+        threading.Thread(target=self._loop, name="music-player", daemon=True).start()
 
     def stop(self) -> None:
         self._stop.set()
@@ -193,8 +193,8 @@ class SpotifyCanvasService(Service):
         store.clear_canvas()
         store.clear_lyrics()
         self._source = ""
-        self.host.publish_state("spotify.now", {"title": title, "artist": artist, "album": album, "duration": duration})
-        self.host.publish("spotify.canvas", "", "", "Canvas")
+        self.host.publish_state("music_player.now", {"title": title, "artist": artist, "album": album, "duration": duration})
+        self.host.publish("music_player.canvas", "", "", "Canvas")
         self._worker = threading.Thread(
             target=self._gather, args=(title, artist, album, duration, track), daemon=True
         )
@@ -220,7 +220,7 @@ class SpotifyCanvasService(Service):
                 self.host.log.info("lyrics: %s, %d lines" % (source, len(lines)))
                 store.set_lyrics(track, lines, title, artist)
                 self.host.publish_state(
-                    "spotify.lyrics", [[line[0], line[1]] for line in lines if line[1]]
+                    "music_player.lyrics", [[line[0], line[1]] for line in lines if line[1]]
                 )
             else:
                 self.host.log.info("no synced lyrics for %s — %s" % (artist, title))
@@ -265,8 +265,8 @@ class SpotifyCanvasService(Service):
         if self._track != track or self._stop.is_set():
             return
         store.set_canvas(uri, fps, blobs, len(blobs) / float(fps))
-        self.host.publish("spotify.canvas", len(blobs), "frames", "Canvas")
-        self.host.publish_state("spotify.canvas", {"uri": uri, "frames": len(blobs), "fps": fps})
+        self.host.publish("music_player.canvas", len(blobs), "frames", "Canvas")
+        self.host.publish_state("music_player.canvas", {"uri": uri, "frames": len(blobs), "fps": fps})
 
     def _ready(self, out: Path, fps: int, size: int) -> bool:
         """Frames decoded earlier for this track, still on disk (a restart is instant)."""
@@ -314,7 +314,7 @@ class SpotifyCanvasService(Service):
             line = str(found["lines"][index][1]) if index >= 0 else ""
         if line != self._line:
             self._line = line
-            self.host.publish("spotify.lyric", line, "", "Lyric")
+            self.host.publish("music_player.lyric", line, "", "Lyric")
 
 
 def _theme_in(path) -> str:
