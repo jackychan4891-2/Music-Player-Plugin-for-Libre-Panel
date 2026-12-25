@@ -27,32 +27,38 @@ and the time left. Built for the 8.8" bar (1920x480) but it draws at any size.
 You need Libre Panel itself running with a panel connected, and the Spotify desktop app:
 the plugin reads the system's "what is playing" report, so it shows whatever SMTC reports.
 
-1. Download this repository (Code -> Download ZIP, or `git clone`) and unzip it.
-2. Quit Libre Panel (tray icon -> Quit). The plugin host caches Python, so a running app keeps old code.
-3. Run the installer:
+**One line**, in PowerShell (quit Libre Panel first):
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-   ```
+```powershell
+iwr -useb https://raw.githubusercontent.com/jackychan4891-2/Music-Player-Plugin-for-Libre-Panel/main/scripts/install-online.ps1 | iex
+```
 
-   It copies `plugin\spotify_canvas` into Libre Panel's settings folder (the one holding
-   `config.toml`; `libre-panel config path` prints it) and writes an empty secrets file there.
-4. Turn the service on: Settings -> Services -> `spotify_canvas`, or in `config.toml`
+It downloads the archive of the version named inside the script, copies the plugin into
+Libre Panel's settings folder, and writes an empty secrets file if you have none. Read the
+script before piping it: [scripts/install-online.ps1](scripts/install-online.ps1).
+
+**Or by hand**, from a download of this repository
+([zip of v1.0.0](https://github.com/jackychan4891-2/Music-Player-Plugin-for-Libre-Panel/archive/refs/tags/v1.0.0.zip)):
+
+1. Unzip it, and quit Libre Panel (tray icon -> Quit). The plugin host caches Python, so a
+   running app keeps old code.
+2. `powershell -ExecutionPolicy Bypass -File scripts\install.ps1`
+3. Turn the service on: Settings -> Services -> `spotify_canvas`, or in `config.toml`
 
    ```toml
    [services]
    enabled = ["spotify_canvas"]
    ```
 
-5. Start Libre Panel again and play something. Settings -> Themes shows **Music Player**;
+4. Start Libre Panel again and play something. Settings -> Themes shows **Music Player**;
    pick it to keep it up, or let the plugin bring it up itself.
 
-To check it is loaded: `libre-panel plugins` lists the plugin and says whether it loads, and
-`libre-panel preview spotify-canvas --live -o now.png` draws one frame to a file.
+`install.ps1` copies `plugin\spotify_canvas` into the settings folder (the one holding
+`config.toml`; `libre-panel config path` prints it). Doing that yourself is all installing
+is: `<settings>\plugins\spotify_canvas\plugin.toml`, and the package beside it.
 
-Manual install (same thing): copy the `plugin\spotify_canvas` folder to
-`<settings>\plugins\spotify_canvas`, so you have `<settings>\plugins\spotify_canvas\plugin.toml`,
-then restart.
+To check it landed: `libre-panel plugins` lists the plugin and says whether it loads, and
+`libre-panel preview spotify-canvas --live -o now.png` draws one frame to a file.
 
 ## Lyrics
 
