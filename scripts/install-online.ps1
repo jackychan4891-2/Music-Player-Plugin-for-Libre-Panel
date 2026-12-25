@@ -14,7 +14,8 @@
 
 [CmdletBinding()]
 param(
-    [string]$Ref = 'v1.0.0',                       # a tag or a branch
+    [string]$Tag = 'v1.0.0',                       # what to install; -Branch overrides it
+    [string]$Branch = '',
     [string]$Repo = 'jackychan4891-2/Music-Player-Plugin-for-Libre-Panel',
     [string]$Settings,
     [switch]$Force
@@ -43,7 +44,8 @@ function Get-SettingsDir {
 
 $settings = Get-SettingsDir
 $target = Join-Path $settings 'plugins\spotify_canvas'
-$url = "https://codeload.github.com/$Repo/zip/refs/$Ref"
+$what = if ($Branch) { "heads/$Branch" } else { "tags/$Tag" }
+$url = "https://codeload.github.com/$Repo/zip/refs/$what"
 if ($url -notmatch '^https://codeload\.github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/zip/refs/(tags|heads)/[A-Za-z0-9._-]+$') {
     throw "refusing a download URL that is not a GitHub archive: $url"
 }
